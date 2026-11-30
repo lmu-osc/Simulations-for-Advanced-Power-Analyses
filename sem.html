@@ -744,13 +744,13 @@ O3 TRUE TRUE TRUE TRUE TRUE TRUE TRUE</code></pre>
 <span><span class="co">#Let's take a look</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">my_first_simulated_data</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>        EP       SP         HP       DP       O1       O2       O3
-1 2.033034 1.844901 -1.6406623 1.395420 3.529683 3.409202 3.681090
-2 1.577386 1.566833  1.5936518 2.153436 3.497369 3.795533 3.519502
-3 1.899888 2.901914 -0.9425177 1.885352 2.724984 3.585640 3.712574
-4 2.481240 2.109178  2.1288326 1.918544 2.815815 2.524069 2.743414
-5 2.603775 1.532718 -0.4299910 2.292653 4.454086 3.853640 4.327061
-6 2.812862 2.560327  0.9697263 2.663686 3.113884 3.245051 3.668511</code></pre>
+<pre><code>        EP        SP         HP        DP       O1       O2       O3
+1 2.156722 2.5276454  1.8703024 2.0558345 3.922739 3.506430 3.916972
+2 1.012709 1.2212177  0.6527778 1.8813728 3.687671 3.656325 3.810611
+3 2.346039 3.4480932 -0.4425324 1.5257164 3.594927 3.540986 3.693880
+4 1.072425 0.8545486  2.0114206 1.8445108 5.145821 3.864690 4.724483
+5 1.211887 1.8402680  0.8160523 0.8258268 4.141483 3.702302 3.660719
+6 2.666319 2.1164842  3.3958201 2.4554810 3.712378 3.340367 3.180582</code></pre>
 </div>
 </div>
 <p>We could now fit a SEM to this simulated data set and check whether the regression coefficient modelling the association between openness to experience and generalized prejudice is significant at an <span class="math inline">\(\alpha\)</span>-level of .005. We will work with the <code>lavaan</code> package to fit SEMs.</p>
@@ -766,7 +766,7 @@ O3 TRUE TRUE TRUE TRUE TRUE TRUE TRUE</code></pre>
 <span><span class="co">#display the results</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit_sem</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>lavaan 0.7-3 ended normally after 37 iterations
+<pre><code>lavaan 0.7-3 ended normally after 36 iterations
 
   Estimator                                         ML
   Optimization method                           NLMINB
@@ -776,14 +776,14 @@ O3 TRUE TRUE TRUE TRUE TRUE TRUE TRUE</code></pre>
 
 Model Test User Model:
                                                       
-  Test statistic                                16.927
+  Test statistic                                19.971
   Degrees of freedom                                13
-  P-value (Chi-square)                           0.203
+  P-value (Chi-square)                           0.096
                                                       
   Browne's residual (NT model-based) test             
-  Test statistic                                14.052
+  Test statistic                                16.898
   Degrees of freedom                                13
-  P-value (Chi-square)                           0.370
+  P-value (Chi-square)                           0.204
 
 Parameter Estimates:
 
@@ -795,33 +795,33 @@ Latent Variables:
                            Estimate  Std.Err  z-value  P(&gt;|z|)
   generalized_prejudice =~                                    
     EP                        1.000                           
-    DP                        0.702    0.184    3.815    0.000
-    SP                        0.732    0.223    3.285    0.001
-    HP                        0.563    0.438    1.284    0.199
+    DP                        0.616    0.159    3.871    0.000
+    SP                        0.861    0.215    4.006    0.000
+    HP                        0.808    0.517    1.564    0.118
   openness =~                                                 
     O1                        1.000                           
-    O2                        0.895    0.186    4.799    0.000
-    O3                        1.172    0.230    5.105    0.000
+    O2                        0.794    0.109    7.262    0.000
+    O3                        1.152    0.127    9.050    0.000
 
 Regressions:
                           Estimate  Std.Err  z-value  P(&gt;|z|)
   generalized_prejudice ~                                    
-    openness                -0.731    0.252   -2.901    0.004
+    openness                -0.784    0.189   -4.140    0.000
 
 Variances:
                    Estimate  Std.Err  z-value  P(&gt;|z|)
-   .EP                0.157    0.061    2.584    0.010
-   .DP                0.106    0.034    3.148    0.002
-   .SP                0.284    0.066    4.315    0.000
-   .HP                1.684    0.341    4.935    0.000
-   .O1                0.102    0.028    3.623    0.000
-   .O2                0.090    0.024    3.763    0.000
-   .O3                0.070    0.029    2.366    0.018
-   .generlzd_prjdc    0.168    0.070    2.408    0.016
-    openness          0.133    0.047    2.849    0.004</code></pre>
+   .EP                0.184    0.065    2.844    0.004
+   .DP                0.161    0.040    4.067    0.000
+   .SP                0.270    0.069    3.901    0.000
+   .HP                2.871    0.584    4.914    0.000
+   .O1                0.062    0.019    3.265    0.001
+   .O2                0.075    0.018    4.206    0.000
+   .O3                0.041    0.021    1.982    0.047
+   .generlzd_prjdc    0.157    0.067    2.359    0.018
+    openness          0.216    0.056    3.848    0.000</code></pre>
 </div>
 </div>
-<p>The results show that in this case, the regression coefficient is -0.73 which is significant with p = 0.004. But, actually, it is not our primary interest to see whether this particular simulated data set results in a significant regression coefficient. Rather, we want to know how many of a theoretically infinite number of simulations yield a significant p-value of the focal regression coefficient. Thus, as in the previous chapters, we now repeatedly simulate data sets of a certain size (say, 50 observations) from the specified population and store the results of the focal test (here: the p-value of the regression coefficient) in a vector called <code>p_values</code>.</p>
+<p>The results show that in this case, the regression coefficient is -0.78 which is significant with p = 0. But, actually, it is not our primary interest to see whether this particular simulated data set results in a significant regression coefficient. Rather, we want to know how many of a theoretically infinite number of simulations yield a significant p-value of the focal regression coefficient. Thus, as in the previous chapters, we now repeatedly simulate data sets of a certain size (say, 50 observations) from the specified population and store the results of the focal test (here: the p-value of the regression coefficient) in a vector called <code>p_values</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">#Set seed to make results reproducible</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">21364</span><span class="op">)</span></span>
@@ -852,15 +852,15 @@ Variances:
 <div class="cell-output cell-output-stdout">
 <pre><code>
 FALSE  TRUE 
-  147   352 </code></pre>
+  156   344 </code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">#percentage of significant results</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">p_values</span> <span class="op">&lt;</span> <span class="fl">.005</span><span class="op">)</span> <span class="op">/</span> <span class="va">iterations</span> <span class="op">*</span> <span class="fl">100</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] NA</code></pre>
+<pre><code>[1] 68.8</code></pre>
 </div>
 </div>
-<p>Only NA% of samples with the same size of <span class="math inline">\(n=50\)</span> result in a significant p-value. We conclude that <span class="math inline">\(n=50\)</span> observations seems to be insufficient, as the power with these parameters is lower than 80%.</p>
+<p>Only 68.8% of samples with the same size of <span class="math inline">\(n=50\)</span> result in a significant p-value. We conclude that <span class="math inline">\(n=50\)</span> observations seems to be insufficient, as the power with these parameters is lower than 80%.</p>
 </section><section id="sample-size-planning-find-the-necessary-sample-size" class="level2"><h2 class="anchored" data-anchor-id="sample-size-planning-find-the-necessary-sample-size">Sample size planning: Find the necessary sample size</h2>
 <p>But how many observations do we need to find the presumed effect with a power of 80%? Like before, we can now systematically vary certain parameters (e.g., sample size) of our simulation and see how that affects power. We could, for example, vary the sample size in a range from 30 to 200. Running these simulations typically requires quite some computing time.</p>
 <div class="cell">

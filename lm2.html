@@ -635,8 +635,8 @@ cov_{xy} &amp; var_y
 <span><span class="fu"><a href="https://rdrr.io/r/stats/cor.html">cor</a></span><span class="op">(</span><span class="va">df</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>            BDI_pre BDI_post0
-BDI_pre   1.0000000 0.6024972
-BDI_post0 0.6024972 1.0000000</code></pre>
+BDI_pre   1.0000000 0.6002669
+BDI_post0 0.6002669 1.0000000</code></pre>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -759,19 +759,19 @@ lm(formula = BDI_post ~ BDI_pre.c + treatment, data = df)
 
 Residuals:
     Min      1Q  Median      3Q     Max 
--47.436  -7.334  -0.030   7.295  49.302 
+-48.343  -7.286   0.001   7.282  52.924 
 
 Coefficients:
-             Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept) 23.068442   0.048267 477.931   &lt;2e-16 ***
-BDI_pre.c   -0.003392   0.003156  -1.075    0.282    
-treatment   -6.167811   0.068260 -90.357   &lt;2e-16 ***
+              Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept) 23.0709514  0.0483536 477.130   &lt;2e-16 ***
+BDI_pre.c   -0.0001012  0.0031665  -0.032    0.975    
+treatment   -6.0673811  0.0683823 -88.727   &lt;2e-16 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-Residual standard error: 10.79 on 99997 degrees of freedom
-Multiple R-squared:  0.07549,   Adjusted R-squared:  0.07547 
-F-statistic:  4083 on 2 and 99997 DF,  p-value: &lt; 2.2e-16</code></pre>
+Residual standard error: 10.81 on 99997 degrees of freedom
+Multiple R-squared:  0.07298,   Adjusted R-squared:  0.07296 
+F-statistic:  3936 on 2 and 99997 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># with pre_post_cor, the residual error should be reduced</span></span>
 <span><span class="fu">sim2</span><span class="op">(</span>n <span class="op">=</span> <span class="fl">100000</span>, pre_post_cor <span class="op">=</span> <span class="fl">0.6</span>, print <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -782,19 +782,19 @@ lm(formula = BDI_post ~ BDI_pre.c + treatment, data = df)
 
 Residuals:
     Min      1Q  Median      3Q     Max 
--38.543  -5.849  -0.026   5.810  37.396 
+-37.654  -5.849  -0.001   5.809  36.587 
 
 Coefficients:
              Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept) 22.989149   0.038591   595.7   &lt;2e-16 ***
-BDI_pre.c    0.598660   0.002523   237.3   &lt;2e-16 ***
-treatment   -6.084537   0.054576  -111.5   &lt;2e-16 ***
+(Intercept) 23.098462   0.038654   597.6   &lt;2e-16 ***
+BDI_pre.c    0.599504   0.002523   237.6   &lt;2e-16 ***
+treatment   -6.019885   0.054665  -110.1   &lt;2e-16 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-Residual standard error: 8.629 on 99997 degrees of freedom
-Multiple R-squared:  0.4064,    Adjusted R-squared:  0.4064 
-F-statistic: 3.423e+04 on 2 and 99997 DF,  p-value: &lt; 2.2e-16</code></pre>
+Residual standard error: 8.643 on 99997 degrees of freedom
+Multiple R-squared:  0.407, Adjusted R-squared:  0.407 
+F-statistic: 3.432e+04 on 2 and 99997 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 </div>
 <p>Indeed, with <code>pre_post_cor = 0</code> the parameter estimates are identical, and with non-zero pre-post-correlation, the error term gets reduced.</p>
@@ -847,16 +847,16 @@ F-statistic: 3.423e+04 on 2 and 99997 DF,  p-value: &lt; 2.2e-16</code></pre>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
 <pre><code>     n  power
-1   90 0.6450
-2  100 0.7125
-3  110 0.7670
+1   90 0.6520
+2  100 0.7350
+3  110 0.7705
 4  120 0.8180
-5  130 0.8355
-6  140 0.8895
-7  150 0.9100
-8  160 0.9305
-9  170 0.9450
-10 180 0.9600</code></pre>
+5  130 0.8560
+6  140 0.8985
+7  150 0.9225
+8  160 0.9290
+9  170 0.9495
+10 180 0.9595</code></pre>
 </div>
 </div>
 <p>In the original analysis, we needed <span class="math inline">\(n=180\)</span> (90 in each group) for 80% power. Including the baseline covariate (which explains <span class="math inline">\(r^2 = .6^2 = 36\%\)</span> of the variance in post scores) reduces that number to around <span class="math inline">\(n=115\)</span>.</p>
@@ -1063,22 +1063,22 @@ F-statistic: 3.423e+04 on 2 and 99997 DF,  p-value: &lt; 2.2e-16</code></pre>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
 <pre><code>     n power_treatment power_interaction
-1  100           0.723             0.040
-2  120           0.835             0.069
-3  140           0.885             0.095
-4  160           0.942             0.101
-5  180           0.968             0.126
-6  200           0.976             0.143
-7  220           0.988             0.164
-8  240           0.990             0.212
-9  260           0.995             0.189
-10 280           0.999             0.248
-11 300           1.000             0.245
-12 320           0.999             0.242
-13 340           1.000             0.296
-14 360           1.000             0.309
-15 380           1.000             0.311
-16 400           1.000             0.375</code></pre>
+1  100           0.684             0.063
+2  120           0.809             0.057
+3  140           0.891             0.096
+4  160           0.930             0.106
+5  180           0.959             0.129
+6  200           0.976             0.146
+7  220           0.986             0.143
+8  240           0.995             0.202
+9  260           0.997             0.211
+10 280           0.997             0.256
+11 300           0.999             0.239
+12 320           1.000             0.272
+13 340           0.999             0.302
+14 360           1.000             0.331
+15 380           1.000             0.329
+16 400           1.000             0.401</code></pre>
 </div>
 </div>
 <p>While the power for detecting the main effect quickly approaches 100%, even 400 participants are by far not enough to detect the interaction effect reliably. (In particular when you recall that we set the assumed interaction effect to the largest plausible value).</p>
