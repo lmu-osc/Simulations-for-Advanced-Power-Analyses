@@ -23,9 +23,9 @@ library(future.apply) # for parallel processing
 plan(multisession)
 ```
 
-In order to keep this chapter at a reasonable length, we focus on how to simulate the mixed effects/multi-level model and spend less time discussing how to arrive at plausible parameter values. Please read Chapters [1](lm1.qmd) and [2](lm2.qmd) for multiple examples where the parameter values are derived from (a) the literature (e.g., bias-corrected meta-analyses), (b) pilot data, or (c) plausibility constraints.
+In order to keep this chapter at a reasonable length, we focus on how to simulate the mixed effects/multi-level model and spend less time discussing how to arrive at plausible parameter values. Please read Chapters [1](models/lm1.qmd) and [2](models/lm2.qmd) for multiple examples where the parameter values are derived from (a) the literature (e.g., bias-corrected meta-analyses), (b) pilot data, or (c) plausibility constraints.
 
-Furthermore, we'll use the techniques described in the Chapter ["Bonus: Optimizing R code for speed"](optimizing-code.qmd), otherwise the simulations are too slow. If you wonder about the unknown commands in the code, please read the bonus chapter to learn how to considerably speed up your code!
+Furthermore, we'll use the techniques described in the Chapter ["Bonus: Optimizing R code for speed"](bonuses/optimizing-code.qmd), otherwise the simulations are too slow. If you wonder about the unknown commands in the code, please read the bonus chapter to learn how to considerably speed up your code!
 
 We continue to work with the "Beat the blues" (`BtheB`) data set from the `HSAUR` R package. As there are multiple post-treatment measurements (after 2, 3, 6, and 8 months) we can create a nice longitudinal multilevel data set, with measurement points on level 1 (L1) and persons on level 2 (L2). We will work with the `lme4` package to run the mixed-effect models.
 
@@ -37,10 +37,10 @@ data("BtheB", package = "HSAUR")
 BtheB$person_id <- 1:nrow(BtheB)
 
 BtheB_long <- pivot_longer(
-  BtheB,
-  cols = matches("^bdi\\.\\d"),
-  values_to = "BDI",
-  names_to = "variable"
+    BtheB,
+    cols = matches("^bdi\\.\\d"),
+    values_to = "BDI",
+    names_to = "variable"
 )
 BtheB_long$time <- substr(BtheB_long$variable, 5, 5) |> as.integer()
 ```
@@ -50,12 +50,12 @@ Here we plot the trajectory of the first 20 participants. As you can see, there 
 ```{r}
 #| warning: false
 ggplot(
-  BtheB_long[BtheB_long$person_id <= 20, ],
-  aes(x = time, y = BDI, group = person_id)
+    BtheB_long[BtheB_long$person_id <= 20, ],
+    aes(x = time, y = BDI, group = person_id)
 ) +
-  geom_point() +
-  geom_line() +
-  facet_wrap(~person_id)
+    geom_point() +
+    geom_line() +
+    facet_wrap(~person_id)
 ```
 
 # A random-intercept, fixed-slope model
@@ -135,14 +135,14 @@ n_persons <- 100
 
 # Create an L2 (person-level) data set; each row is one person
 df_L2 <- data.frame(
-  person_id = 1:n_persons,
-  u_0j = rnorm(n_persons, mean = 0, sd = sqrt(tau_00))
+    person_id = 1:n_persons,
+    u_0j = rnorm(n_persons, mean = 0, sd = sqrt(tau_00))
 )
 
 # Create an L1 (measurement-point-level) data set; each row is one measurement
 df_L1 <- data.frame(
-  person_id = rep(1:n_persons, each = 4), # create 4 rows for each person (as we have 4 measurements)
-  time.c = rep(c(0, 2, 4, 6), times = n_persons)
+    person_id = rep(1:n_persons, each = 4), # create 4 rows for each person (as we have 4 measurements)
+    time.c = rep(c(0, 2, 4, 6), times = n_persons)
 )
 
 # combine to a long format data set
@@ -150,10 +150,10 @@ df_long <- merge(df_L1, df_L2, by = "person_id")
 
 # compute the DV by writing down the combined equation
 df_long <- within(df_long, {
-  BDI <- gamma_00 +
-    gamma_10 * time.c +
-    u_0j +
-    rnorm(n_persons * 4, mean = 0, sd = sqrt(residual_var))
+    BDI <- gamma_00 +
+        gamma_10 * time.c +
+        u_0j +
+        rnorm(n_persons * 4, mean = 0, sd = sqrt(residual_var))
 })
 
 l1 <- lmer(BDI ~ 1 + time.c + (1 | person_id), data = df_long)
@@ -167,44 +167,44 @@ Now we put this data generating script into a function and run our power analysi
 
 # Note: This code could be more optimized for speed, but this way is easier to understand
 sim4 <- function(
-  n_persons = 100,
-  tau_00 = 100,
-  gamma_00 = 17,
-  gamma_10 = -0.7,
-  residual_var = 25,
-  print = FALSE
+    n_persons = 100,
+    tau_00 = 100,
+    gamma_00 = 17,
+    gamma_10 = -0.7,
+    residual_var = 25,
+    print = FALSE
 ) {
-  df_L2 <- data.frame(
-    person_id = 1:n_persons,
-    u_0j = rnorm(n_persons, mean = 0, sd = sqrt(tau_00))
-  )
+    df_L2 <- data.frame(
+        person_id = 1:n_persons,
+        u_0j = rnorm(n_persons, mean = 0, sd = sqrt(tau_00))
+    )
 
-  df_L1 <- data.frame(
-    person_id = rep(1:n_persons, each = 4), # create 4 rows for each person (as we have 4 measurements)
-    time.c = rep(c(0, 2, 4, 6), times = n_persons)
-  )
+    df_L1 <- data.frame(
+        person_id = rep(1:n_persons, each = 4), # create 4 rows for each person (as we have 4 measurements)
+        time.c = rep(c(0, 2, 4, 6), times = n_persons)
+    )
 
-  # combine to a long format data set
-  df_long <- merge(df_L1, df_L2, by = "person_id")
+    # combine to a long format data set
+    df_long <- merge(df_L1, df_L2, by = "person_id")
 
-  # simulate response variable, based on combined equation
-  df_long <- within(df_long, {
-    BDI <- gamma_00 +
-      gamma_10 * time.c +
-      u_0j +
-      rnorm(n_persons * 4, mean = 0, sd = sqrt(residual_var))
-  })
+    # simulate response variable, based on combined equation
+    df_long <- within(df_long, {
+        BDI <- gamma_00 +
+            gamma_10 * time.c +
+            u_0j +
+            rnorm(n_persons * 4, mean = 0, sd = sqrt(residual_var))
+    })
 
-  # compute p-values
-  # these options might speed up code execution a little bit:
-  # , control=lmerControl(optimizer="bobyqa", calc.derivs = FALSE)
-  l1 <- lmer(BDI ~ 1 + time.c + (1 | person_id), data = df_long)
+    # compute p-values
+    # these options might speed up code execution a little bit:
+    # , control=lmerControl(optimizer="bobyqa", calc.derivs = FALSE)
+    l1 <- lmer(BDI ~ 1 + time.c + (1 | person_id), data = df_long)
 
-  if (print == TRUE) {
-    print(summary(l1))
-  } else {
-    return(summary(l1)$coefficients[, "Pr(>|t|)"])
-  }
+    if (print == TRUE) {
+        print(summary(l1))
+    } else {
+        return(summary(l1)$coefficients[, "Pr(>|t|)"])
+    }
 }
 
 
@@ -215,25 +215,25 @@ ns <- seq(30, 50, by = 5)
 result <- data.frame()
 
 for (n_persons in ns) {
-  system.time({
-    p_values <- future_replicate(
-      iterations,
-      sim4(n_persons = n_persons),
-      future.seed = TRUE
-    )
-  })
+    system.time({
+        p_values <- future_replicate(
+            iterations,
+            sim4(n_persons = n_persons),
+            future.seed = TRUE
+        )
+    })
 
-  result <- rbind(
-    result,
-    data.frame(
-      n = n_persons,
-      power_intercept = sum(p_values[1, ] < .005) / iterations,
-      power_time.c = sum(p_values[2, ] < .005) / iterations
+    result <- rbind(
+        result,
+        data.frame(
+            n = n_persons,
+            power_intercept = sum(p_values[1, ] < .005) / iterations,
+            power_time.c = sum(p_values[2, ] < .005) / iterations
+        )
     )
-  )
 
-  # show the result after each run (not shown here in the tutorial)
-  print(result)
+    # show the result after each run (not shown here in the tutorial)
+    print(result)
 }
 ```
 ```{r}
@@ -331,73 +331,73 @@ Looks good!
 #| error: false
 
 sim5 <- function(
-  n_persons = 100,
-  tau_00 = 100,
-  tau_11 = 0.0225,
-  tau_01 = 0,
-  gamma_00 = 23,
-  gamma_01 = -6,
-  gamma_10 = 0,
-  gamma_11 = -0.7,
-  residual_var = 25,
-  print = FALSE
+    n_persons = 100,
+    tau_00 = 100,
+    tau_11 = 0.0225,
+    tau_01 = 0,
+    gamma_00 = 23,
+    gamma_01 = -6,
+    gamma_10 = 0,
+    gamma_11 = -0.7,
+    residual_var = 25,
+    print = FALSE
 ) {
-  # create (correlated) random effect structure
-  mu <- c(0, 0)
-  sigma <- matrix(
-    c(tau_00, tau_01, tau_01, tau_11),
-    nrow = 2,
-    byrow = TRUE
-  )
-  RE <- rmvnorm(n = n_persons, mu = mu, sigma = sigma) |> data.frame()
-  names(RE) <- c("u_0j", "u_1j")
+    # create (correlated) random effect structure
+    mu <- c(0, 0)
+    sigma <- matrix(
+        c(tau_00, tau_01, tau_01, tau_11),
+        nrow = 2,
+        byrow = TRUE
+    )
+    RE <- rmvnorm(n = n_persons, mu = mu, sigma = sigma) |> data.frame()
+    names(RE) <- c("u_0j", "u_1j")
 
-  df_L1 <- data.frame(
-    person_id = 1:n_persons,
-    u_0j = RE$u_0j,
-    u_1j = RE$u_1j,
-    treatment = rep(c(0, 1), times = n_persons / 2)
-  )
+    df_L1 <- data.frame(
+        person_id = 1:n_persons,
+        u_0j = RE$u_0j,
+        u_1j = RE$u_1j,
+        treatment = rep(c(0, 1), times = n_persons / 2)
+    )
 
-  df_L2 <- data.frame(
-    person_id = rep(1:n_persons, each = 4), # create 4 rows for each person (as we have 4 measurements)
-    time.c = rep(c(0, 2, 4, 6), times = n_persons)
-  )
+    df_L2 <- data.frame(
+        person_id = rep(1:n_persons, each = 4), # create 4 rows for each person (as we have 4 measurements)
+        time.c = rep(c(0, 2, 4, 6), times = n_persons)
+    )
 
-  # combine to a long format data set
-  df_long <- merge(df_L1, df_L2, by = "person_id")
+    # combine to a long format data set
+    df_long <- merge(df_L1, df_L2, by = "person_id")
 
-  # simulate response variable, based on combined equation
-  df_long <- within(df_long, {
-    BDI <- gamma_00 + # intercept
-      gamma_10 * time.c +
-      gamma_01 * treatment +
-      gamma_11 * time.c * treatment + # fixed terms
-      u_0j +
-      u_1j * time.c +
-      rnorm(n_persons * 4, mean = 0, sd = sqrt(residual_var)) # random terms
-  })
+    # simulate response variable, based on combined equation
+    df_long <- within(df_long, {
+        BDI <- gamma_00 + # intercept
+            gamma_10 * time.c +
+            gamma_01 * treatment +
+            gamma_11 * time.c * treatment + # fixed terms
+            u_0j +
+            u_1j * time.c +
+            rnorm(n_persons * 4, mean = 0, sd = sqrt(residual_var)) # random terms
+    })
 
-  # for debugging: plot some simulated participants
-  #ggplot(df_long[df_long$person_id <=20, ], aes(x=time.c, y=BDI, color=factor(treatment), group=person_id)) +
-  # geom_point() + geom_line() + facet_wrap(~person_id)
+    # for debugging: plot some simulated participants
+    #ggplot(df_long[df_long$person_id <=20, ], aes(x=time.c, y=BDI, color=factor(treatment), group=person_id)) +
+    # geom_point() + geom_line() + facet_wrap(~person_id)
 
-  # ggplot(df_long, aes(x=time.c, y=BDI, color=factor(treatment))) +
-  # stat_summary(fun.data=mean_cl_normal, geom = "pointrange")
+    # ggplot(df_long, aes(x=time.c, y=BDI, color=factor(treatment))) +
+    # stat_summary(fun.data=mean_cl_normal, geom = "pointrange")
 
-  # compute p-values
-  # these options might speed up code execution a little bit:
-  # , control=lmerControl(optimizer="bobyqa", calc.derivs = FALSE)
-  l1 <- lmer(
-    BDI ~ 1 + time.c * treatment + (1 + time.c | person_id),
-    data = df_long
-  )
+    # compute p-values
+    # these options might speed up code execution a little bit:
+    # , control=lmerControl(optimizer="bobyqa", calc.derivs = FALSE)
+    l1 <- lmer(
+        BDI ~ 1 + time.c * treatment + (1 + time.c | person_id),
+        data = df_long
+    )
 
-  if (print == TRUE) {
-    print(summary(l1))
-  } else {
-    return(summary(l1)$coefficients[, "Pr(>|t|)"])
-  }
+    if (print == TRUE) {
+        print(summary(l1))
+    } else {
+        return(summary(l1)$coefficients[, "Pr(>|t|)"])
+    }
 }
 
 
@@ -408,27 +408,27 @@ ns <- seq(60, 200, by = 10) # must be dividable by 2
 result <- data.frame()
 
 for (n_persons in ns) {
-  system.time({
-    p_values <- future_replicate(
-      iterations,
-      sim5(n_persons = n_persons),
-      future.seed = TRUE
-    )
-  })
+    system.time({
+        p_values <- future_replicate(
+            iterations,
+            sim5(n_persons = n_persons),
+            future.seed = TRUE
+        )
+    })
 
-  result <- rbind(
-    result,
-    data.frame(
-      n = n_persons,
-      power_intercept = sum(p_values[1, ] < .005) / iterations,
-      power_time.c = sum(p_values[2, ] < .005) / iterations,
-      power_treatment = sum(p_values[3, ] < .005) / iterations,
-      power_IA = sum(p_values[4, ] < .005) / iterations
+    result <- rbind(
+        result,
+        data.frame(
+            n = n_persons,
+            power_intercept = sum(p_values[1, ] < .005) / iterations,
+            power_time.c = sum(p_values[2, ] < .005) / iterations,
+            power_treatment = sum(p_values[3, ] < .005) / iterations,
+            power_IA = sum(p_values[4, ] < .005) / iterations
+        )
     )
-  )
 
-  # show the result after each run (not shown here in the tutorial)
-  print(result)
+    # show the result after each run (not shown here in the tutorial)
+    print(result)
 }
 ```
 
@@ -463,25 +463,25 @@ The `faux` package offers an elegant interface to [simulate multilevel data](htt
 library(faux)
 
 sim_faux <- function(n_persons = 100, print = FALSE) {
-  df <- add_random(person_id = n_persons) %>%
-    add_within("person_id", time.c = 0:3) %>%
-    add_between("person_id", group = c("treatment", "control")) %>%
-    add_recode("group", "condition", control = 0, treatment = 1) %>%
-    add_ranef("person_id", u0j = sqrt(100)) %>%
-    add_ranef(sigma = sqrt(25))
+    df <- add_random(person_id = n_persons) %>%
+        add_within("person_id", time.c = 0:3) %>%
+        add_between("person_id", group = c("treatment", "control")) %>%
+        add_recode("group", "condition", control = 0, treatment = 1) %>%
+        add_ranef("person_id", u0j = sqrt(100)) %>%
+        add_ranef(sigma = sqrt(25))
 
-  df$time.c <- as.integer(as.character(df$time.c)) * 2
+    df$time.c <- as.integer(as.character(df$time.c)) * 2
 
-  # compute DV
-  df$BDI <- 17 - 0.7 * df$time.c + df$u0j + df$sigma
+    # compute DV
+    df$BDI <- 17 - 0.7 * df$time.c + df$u0j + df$sigma
 
-  l1 <- lmer(BDI ~ 1 + time.c + (1 | person_id), data = df)
+    l1 <- lmer(BDI ~ 1 + time.c + (1 | person_id), data = df)
 
-  if (print == TRUE) {
-    print(summary(l1))
-  } else {
-    return(summary(l1)$coefficients[, "Pr(>|t|)"])
-  }
+    if (print == TRUE) {
+        print(summary(l1))
+    } else {
+        return(summary(l1)$coefficients[, "Pr(>|t|)"])
+    }
 }
 ```
 

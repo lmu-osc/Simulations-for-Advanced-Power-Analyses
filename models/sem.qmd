@@ -19,10 +19,10 @@ library(future.apply)
 plan(multisession)
 ```
 
-In this chapter, we will focus on some rather simple Structural Equation Models (SEM). The goal is to illustrate how simulations can be used to estimate statistical power to detect a given effect in a SEM. In the context of SEMs, the focal effect may be for instance a fit index (e.g., Chi-Square, Root Mean Square Error of Approximation, etc.) or a model coefficient (e.g., a regression coefficient for the association between two latent factors). In this chapter, we only focus on the latter, that is power analyses for regression coefficients in the context of SEM. Please see the bonus chapter titled "[Power analysis for fit indices in SEM](sem-fit-index.qmd)" if you're interested in power analyses for fit indices.
+In this chapter, we will focus on some rather simple Structural Equation Models (SEM). The goal is to illustrate how simulations can be used to estimate statistical power to detect a given effect in a SEM. In the context of SEMs, the focal effect may be for instance a fit index (e.g., Chi-Square, Root Mean Square Error of Approximation, etc.) or a model coefficient (e.g., a regression coefficient for the association between two latent factors). In this chapter, we only focus on the latter, that is power analyses for regression coefficients in the context of SEM. Please see the bonus chapter titled "[Power analysis for fit indices in SEM](./bonuses/sem-fit-index.qmd)" if you're interested in power analyses for fit indices.
 
 ::: {.callout-note}
-In this chapter, we'll use the parallelization techniques described in the Chapter ["Bonus: Optimizing R code for speed"](optimizing-code.qmd), otherwise the simulations are too slow. If you wonder about the unknown commands in the code, please read the bonus chapter to learn how to considerably speed up your code! But nonetheless, running some of the chunks in this chapter will require quite some time. We therefore decided to use 500 iterations per simulation only in this chapter; please keep in mind that you should use more iterations in order to obtain more precise estimates! 
+In this chapter, we'll use the parallelization techniques described in the Chapter ["Bonus: Optimizing R code for speed"](bonuses/optimizing-code.qmd), otherwise the simulations are too slow. If you wonder about the unknown commands in the code, please read the bonus chapter to learn how to considerably speed up your code! But nonetheless, running some of the chunks in this chapter will require quite some time. We therefore decided to use 500 iterations per simulation only in this chapter; please keep in mind that you should use more iterations in order to obtain more precise estimates! 
 :::
 
 # A simulation-based power analysis for a single regression coefficient between latent variables
@@ -72,15 +72,15 @@ As we have discussed in the previous chapters, the starting point of every simul
 ```{r mean vector SEM}
 #store means
 means_vector <- c(
-  mean(EP),
-  mean(SP),
-  mean(HP),
-  mean(DP),
-  mean(O1),
-  mean(O2),
-  mean(O3)
+    mean(EP),
+    mean(SP),
+    mean(HP),
+    mean(DP),
+    mean(O1),
+    mean(O2),
+    mean(O3)
 ) |>
-  round(2)
+    round(2)
 
 #Let's take a look
 means_vector
@@ -107,8 +107,8 @@ sd_vector <- c(sd(EP), sd(SP), sd(HP), sd(DP), sd(O1), sd(O2), sd(O3))
 
 #transform correlations and standard deviations into variance-covariance matrix
 cov_mat2 <- MBESS::cor2cov(cor.mat = cor_mat, sd = sd_vector) |>
-  as.data.frame() |>
-  round(2)
+    as.data.frame() |>
+    round(2)
 
 #Let's take a look
 cov_mat2
@@ -128,11 +128,11 @@ set.seed(21364)
 
 #simulate data
 my_first_simulated_data <- Rfast::rmvnorm(
-  n = 50,
-  mu = means_vector,
-  sigma = cov_mat
+    n = 50,
+    mu = means_vector,
+    sigma = cov_mat
 ) |>
-  as.data.frame()
+    as.data.frame()
 
 #Let's take a look
 head(my_first_simulated_data)
@@ -171,11 +171,15 @@ n <- 50
 
 #simulate data
 for (i in 1:iterations) {
-  simulated_data <- Rfast::rmvnorm(n = n, mu = means_vector, sigma = cov_mat) |>
-    as.data.frame()
-  fit_sem_simulated <- sem(model_sem, data = simulated_data)
+    simulated_data <- Rfast::rmvnorm(
+        n = n,
+        mu = means_vector,
+        sigma = cov_mat
+    ) |>
+        as.data.frame()
+    fit_sem_simulated <- sem(model_sem, data = simulated_data)
 
-  p_values[i] <- parameterestimates(fit_sem_simulated)[8, ]$pvalue
+    p_values[i] <- parameterestimates(fit_sem_simulated)[8, ]$pvalue
 }
 ```
 
@@ -211,33 +215,33 @@ iterations_sem <- 500
 
 #write function
 sim_sem <- function(n, model, mu, sigma) {
-  simulated_data <- Rfast::rmvnorm(n = n, mu = mu, sigma = sigma) |>
-    as.data.frame()
-  fit_sem_simulated <- sem(model, data = simulated_data)
-  p_value_sem <- parameterestimates(fit_sem_simulated)[8, ]$pvalue
-  return(p_value_sem)
+    simulated_data <- Rfast::rmvnorm(n = n, mu = mu, sigma = sigma) |>
+        as.data.frame()
+    fit_sem_simulated <- sem(model, data = simulated_data)
+    p_value_sem <- parameterestimates(fit_sem_simulated)[8, ]$pvalue
+    return(p_value_sem)
 }
 
 
 #replicate function with varying ns
 for (n in ns_sem) {
-  p_values_sem <- future_replicate(
-    iterations_sem,
-    sim_sem(n = n, model = model_sem, mu = means_vector, sigma = cov_mat),
-    future.seed = TRUE
-  )
-  result_sem <- rbind(
-    result_sem,
-    data.frame(
-      n = n,
-      power = sum(p_values_sem < .005) / iterations_sem
+    p_values_sem <- future_replicate(
+        iterations_sem,
+        sim_sem(n = n, model = model_sem, mu = means_vector, sigma = cov_mat),
+        future.seed = TRUE
     )
-  )
+    result_sem <- rbind(
+        result_sem,
+        data.frame(
+            n = n,
+            power = sum(p_values_sem < .005) / iterations_sem
+        )
+    )
 
-  #The following line of code can be used to track the progress of the simulations
-  #This can be helpful for simulations with a high number of iterations and/or a large parameter space which require a lot of time
-  #I have deactivated this here; to enable it, just remove the "#" sign at the beginning of the next line
-  #message(paste("Progress info: Simulations completed for n =", n))
+    #The following line of code can be used to track the progress of the simulations
+    #This can be helpful for simulations with a high number of iterations and/or a large parameter space which require a lot of time
+    #I have deactivated this here; to enable it, just remove the "#" sign at the beginning of the next line
+    #message(paste("Progress info: Simulations completed for n =", n))
 }
 ```
 
@@ -245,11 +249,11 @@ Let's plot the results:
 
 ```{r plot power curve SEM, warning=FALSE}
 ggplot(result_sem, aes(x = n, y = power)) +
-  geom_point() +
-  geom_line() +
-  scale_x_continuous(n.breaks = 18, limits = c(30, 200)) +
-  scale_y_continuous(n.breaks = 10, limits = c(0, 1)) +
-  geom_hline(yintercept = 0.8, color = "red")
+    geom_point() +
+    geom_line() +
+    scale_x_continuous(n.breaks = 18, limits = c(30, 200)) +
+    scale_y_continuous(n.breaks = 10, limits = c(0, 1)) +
+    geom_hline(yintercept = 0.8, color = "red")
 ```
 
 This graph suggests that we need a sample size of approximately 50 participants to reach a power of 80% with the given population estimates. That's all it takes to run a power analysis for a SEM! 
@@ -278,7 +282,7 @@ set.seed(21364)
 
 #specify SEM
 model_fully_specified <-
-  "generalized_prejudice =~ 1*EP + 0.71*DP + 0.91*SP + 1*HP
+    "generalized_prejudice =~ 1*EP + 0.71*DP + 0.91*SP + 1*HP
 openness =~ 1*O1 + 0.93*O2 + 1.14*O3
 generalized_prejudice ~ -0.77*openness
 
@@ -317,32 +321,32 @@ iterations_sem <- 500
 
 #write function
 sim_sem_lavaan <- function(n, model) {
-  sim_lavaan <- simulateData(model = model, sample.nobs = n)
-  fit_sem_simulated <- sem(model_sem, data = sim_lavaan)
-  p_value_sem <- parameterestimates(fit_sem_simulated)[8, ]$pvalue
-  return(p_value_sem)
+    sim_lavaan <- simulateData(model = model, sample.nobs = n)
+    fit_sem_simulated <- sem(model_sem, data = sim_lavaan)
+    p_value_sem <- parameterestimates(fit_sem_simulated)[8, ]$pvalue
+    return(p_value_sem)
 }
 
 
 #replicate function with varying ns
 for (n in ns_sem) {
-  p_values_sem <- future_replicate(
-    iterations_sem,
-    sim_sem_lavaan(n = n, model = model_fully_specified),
-    future.seed = TRUE
-  )
-  result_sem <- rbind(
-    result_sem,
-    data.frame(
-      n = n,
-      power = sum(p_values_sem < .005, na.rm = TRUE) / iterations_sem
+    p_values_sem <- future_replicate(
+        iterations_sem,
+        sim_sem_lavaan(n = n, model = model_fully_specified),
+        future.seed = TRUE
     )
-  )
+    result_sem <- rbind(
+        result_sem,
+        data.frame(
+            n = n,
+            power = sum(p_values_sem < .005, na.rm = TRUE) / iterations_sem
+        )
+    )
 
-  #The following line of code can be used to track the progress of the simulations
-  #This can be helpful for simulations with a high number of iterations and/or a large parameter space which require a lot of time
-  #I have deactivated this here; to enable it, just remove the "#" sign at the beginning of the next line
-  #message(paste("Progress info: Simulations completed for n =", n))
+    #The following line of code can be used to track the progress of the simulations
+    #This can be helpful for simulations with a high number of iterations and/or a large parameter space which require a lot of time
+    #I have deactivated this here; to enable it, just remove the "#" sign at the beginning of the next line
+    #message(paste("Progress info: Simulations completed for n =", n))
 }
 ```
 
@@ -350,11 +354,11 @@ Let's plot this again.
 
 ```{r plot power curve SEM lavaan, warning=FALSE}
 ggplot(result_sem, aes(x = n, y = power)) +
-  geom_point() +
-  geom_line() +
-  scale_x_continuous(n.breaks = 18, limits = c(30, 200)) +
-  scale_y_continuous(n.breaks = 10, limits = c(0, 1)) +
-  geom_hline(yintercept = 0.8, color = "red")
+    geom_point() +
+    geom_line() +
+    scale_x_continuous(n.breaks = 18, limits = c(30, 200)) +
+    scale_y_continuous(n.breaks = 10, limits = c(0, 1)) +
+    geom_hline(yintercept = 0.8, color = "red")
 ```
 
 Here, we conclude that approx. 55 participants would be needed to achieve 80% power. The slight difference compared to the previous power analysis should be explained by the fact that we rounded the numbers that define our statistical populations and that we only used 500 Monte Carlo iterations -- these differences should decrease with an increasing number of iterations.  
@@ -367,7 +371,7 @@ Here, we conclude that approx. 55 participants would be needed to achieve 80% po
 
 ## A safeguard power approach for SEMs
 
-Of note, the two power analyses for our SEM we have conducted so far used the observed effect size from the @bergh2016 data set as an estimate of the "true" effect size. But, as this point estimate may be imprecise (e.g., because of publication bias), it seems reasonable to use a more conservative estimate of the true effect size. One more conservative approach in this context is the safeguard power approach [@perugini2014], which we have already applied in Chapter 1 ([Linear Model 1: A single dichotomous predictor](lm1.qmd)).
+Of note, the two power analyses for our SEM we have conducted so far used the observed effect size from the @bergh2016 data set as an estimate of the "true" effect size. But, as this point estimate may be imprecise (e.g., because of publication bias), it seems reasonable to use a more conservative estimate of the true effect size. One more conservative approach in this context is the safeguard power approach [@perugini2014], which we have already applied in Chapter 1 ([Linear Model 1: A single dichotomous predictor](./models/lm1.qmd)).
 
 Basically, all need to do in order to account for variability of observed effect sizes is to calculate a 60%-confidence interval around the point estimate of the observed effect size from our pilot data and to use the more conservative bound of this confidence interval (here: the upper bound) as our new effect size estimate. This can be easily done with the `parameterestimates` function from the `lavaan` package which takes the level of the confidence interval as an input parameter. Let's use this function on our object `fit_bergh` which stores the results of our SEM in the `Bergh` data set.  
 
@@ -384,7 +388,7 @@ set.seed(21364)
 
 #specify SEM
 model_fully_specified_safeguard <-
-  "generalized_prejudice =~ 1*EP + 0.71*DP + 0.91*SP + 1*HP
+    "generalized_prejudice =~ 1*EP + 0.71*DP + 0.91*SP + 1*HP
 openness =~ 1*O1 + 0.93*O2 + 1.14*O3
 generalized_prejudice ~ -0.72*openness
 
@@ -403,8 +407,8 @@ O3 ~~ 0.05*O3
 
 #lets try this
 sim_lavaan_safeguard <- simulateData(
-  model_fully_specified_safeguard,
-  sample.nobs = 100
+    model_fully_specified_safeguard,
+    sample.nobs = 100
 )
 head(sim_lavaan_safeguard)
 ```
@@ -420,31 +424,32 @@ result_sem_safeguard <- data.frame()
 
 #replicate function with varying ns
 for (n in ns_sem) {
-  p_values_sem_safeguard <- future_replicate(
-    iterations_sem,
-    sim_sem_lavaan(n = n, model = model_fully_specified_safeguard),
-    future.seed = TRUE
-  )
-  result_sem_safeguard <- rbind(
-    result_sem_safeguard,
-    data.frame(
-      n = n,
-      power = sum(p_values_sem_safeguard < .005, na.rm = TRUE) / iterations_sem
+    p_values_sem_safeguard <- future_replicate(
+        iterations_sem,
+        sim_sem_lavaan(n = n, model = model_fully_specified_safeguard),
+        future.seed = TRUE
     )
-  )
+    result_sem_safeguard <- rbind(
+        result_sem_safeguard,
+        data.frame(
+            n = n,
+            power = sum(p_values_sem_safeguard < .005, na.rm = TRUE) /
+                iterations_sem
+        )
+    )
 
-  #The following line of code can be used to track the progress of the simulations
-  #This can be helpful for simulations with a high number of iterations and/or a large parameter space which require a lot of time
-  #I have deactivated this here; to enable it, just remove the "#" sign at the beginning of the next line
-  #message(paste("Progress info: Simulations completed for n =", n))
+    #The following line of code can be used to track the progress of the simulations
+    #This can be helpful for simulations with a high number of iterations and/or a large parameter space which require a lot of time
+    #I have deactivated this here; to enable it, just remove the "#" sign at the beginning of the next line
+    #message(paste("Progress info: Simulations completed for n =", n))
 }
 
 ggplot(result_sem_safeguard, aes(x = n, y = power)) +
-  geom_point() +
-  geom_line() +
-  scale_x_continuous(n.breaks = 18, limits = c(30, 200)) +
-  scale_y_continuous(n.breaks = 10, limits = c(0, 1)) +
-  geom_hline(yintercept = 0.8, color = "red")
+    geom_point() +
+    geom_line() +
+    scale_x_continuous(n.breaks = 18, limits = c(30, 200)) +
+    scale_y_continuous(n.breaks = 10, limits = c(0, 1)) +
+    geom_hline(yintercept = 0.8, color = "red")
 ```
 This safeguard power analysis yields a required sample size of ca. 63 participants.
 
@@ -471,25 +476,25 @@ We first draw on the @bergh2016 data set to estimate the means and the variance-
 ```{r means and cov mediation}
 Bergh_int <- Bergh
 Bergh_int$gender <- ifelse(
-  Bergh_int$gender == "male",
-  0,
-  ifelse(Bergh_int$gender == "female", 1, NA)
+    Bergh_int$gender == "male",
+    0,
+    ifelse(Bergh_int$gender == "female", 1, NA)
 )
 
 attach(Bergh_int)
 
 #store means
 means_mediation <- c(
-  mean(gender),
-  mean(EP),
-  mean(SP),
-  mean(HP),
-  mean(DP),
-  mean(O1),
-  mean(O2),
-  mean(O3)
+    mean(gender),
+    mean(EP),
+    mean(SP),
+    mean(HP),
+    mean(DP),
+    mean(O1),
+    mean(O2),
+    mean(O3)
 ) |>
-  round(2)
+    round(2)
 
 #store covarainces
 cov_mediation <- cov(cbind(gender, EP, SP, HP, DP, O1, O2, O3)) |> round(2)
@@ -556,39 +561,41 @@ iterations_mediation <- 500
 
 #write function
 sim_mediation <- function(n, model, mu, sigma) {
-  simulated_data_mediation <- Rfast::rmvnorm(n = n, mu = mu, sigma = sigma) |>
-    as.data.frame()
-  fit_mediation_simulated <- sem(model, data = simulated_data_mediation)
+    simulated_data_mediation <- Rfast::rmvnorm(n = n, mu = mu, sigma = sigma) |>
+        as.data.frame()
+    fit_mediation_simulated <- sem(model, data = simulated_data_mediation)
 
-  p_value_mediation <- parameterestimates(fit_mediation_simulated)[21, ]$pvalue
-  return(p_value_mediation)
+    p_value_mediation <- parameterestimates(fit_mediation_simulated)[
+        21,
+    ]$pvalue
+    return(p_value_mediation)
 }
 
 
 #replicate function with varying ns
 for (n in ns_mediation) {
-  p_values_mediation <- future_replicate(
-    iterations_mediation,
-    sim_mediation(
-      n = n,
-      model = model_mediation,
-      mu = means_mediation,
-      sigma = cov_mediation
-    ),
-    future.seed = TRUE
-  )
-  result_mediation <- rbind(
-    result_mediation,
-    data.frame(
-      n = n,
-      power = sum(p_values_mediation < .005) / iterations_mediation
+    p_values_mediation <- future_replicate(
+        iterations_mediation,
+        sim_mediation(
+            n = n,
+            model = model_mediation,
+            mu = means_mediation,
+            sigma = cov_mediation
+        ),
+        future.seed = TRUE
     )
-  )
+    result_mediation <- rbind(
+        result_mediation,
+        data.frame(
+            n = n,
+            power = sum(p_values_mediation < .005) / iterations_mediation
+        )
+    )
 
-  #The following line of code can be used to track the progress of the simulations
-  #This can be helpful for simulations with a high number of iterations and/or a large parameter space which require a lot of time
-  #I have deactivated this here; to enable it, just remove the "#" sign at the beginning of the next line
-  #message(paste("Progress info: Simulations completed for n =", n))
+    #The following line of code can be used to track the progress of the simulations
+    #This can be helpful for simulations with a high number of iterations and/or a large parameter space which require a lot of time
+    #I have deactivated this here; to enable it, just remove the "#" sign at the beginning of the next line
+    #message(paste("Progress info: Simulations completed for n =", n))
 }
 ```
 
@@ -596,11 +603,11 @@ Let's plot the results:
 
 ```{r plot power curve mediation}
 ggplot(result_mediation, aes(x = n, y = power)) +
-  geom_point() +
-  geom_line() +
-  scale_y_continuous(n.breaks = 10) +
-  scale_x_continuous(n.breaks = 20) +
-  geom_hline(yintercept = 0.8, color = "red")
+    geom_point() +
+    geom_line() +
+    scale_y_continuous(n.breaks = 10) +
+    scale_x_continuous(n.breaks = 20) +
+    geom_hline(yintercept = 0.8, color = "red")
 ```
 
 This shows that roughly 1,300 to 1,400 participants will be needed to obtain sufficient power under the assumptions we specified. To achieve a more precise estimate, just increase the number of iterations (and get a cup of coffee while you wait for the results 😅). 

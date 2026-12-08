@@ -36,17 +36,17 @@ website:
         href: index.qmd
       - section: "Models"
         contents:
-          - lm1.qmd
-          - lm2.qmd
-          - glm.qmd
-          - lmm.qmd
-          - sem.qmd
+          - models/lm1.qmd
+          - models/lm2.qmd
+          - models/glm.qmd
+          - models/lmm.qmd
+          - models/sem.qmd
       - section: "Bonuses"
         contents:
-          - optimizing-code.qmd
-          - how-many-iterations.qmd
-          - sem-fit-index.qmd
-      - resources.qmd
+          - bonuses/optimizing-code.qmd
+          - bonuses/how-many-iterations.qmd
+          - bonuses/sem-fit-index.qmd
+      - resources/index.qmd
 # End Website
 
 # Begin Includes
