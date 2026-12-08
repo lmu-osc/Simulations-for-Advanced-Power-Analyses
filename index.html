@@ -67,7 +67,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./lm1.html" rel="next">
+<link href="./models/linear-models-single.html" rel="next">
 <link href="site_libs/quarto-contrib/quarto-project/lmu-osc/tutorial-template/_extensions/lmu-osc/osc-brand/assets/lmu-osc-favicon.jpg" rel="icon" type="image/jpeg">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -387,31 +387,31 @@ if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./lm1.html" class="sidebar-item-text sidebar-link">
+  <a href="./models/linear-models-single.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Ch. 1: Linear Model 1: A single dichotomous predictor</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./lm2.html" class="sidebar-item-text sidebar-link">
+  <a href="./models/linear-models-multiple.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Ch. 2: Linear Model 2: Multiple predictors</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./glm.html" class="sidebar-item-text sidebar-link">
+  <a href="./models/generalized-linear-models.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Ch. 3: Generalized Linear Models</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./lmm.html" class="sidebar-item-text sidebar-link">
+  <a href="./models/multilevel-models.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Ch. 4: Linear Mixed Models / Multilevel models</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./sem.html" class="sidebar-item-text sidebar-link">
+  <a href="./models/structural-equation-models.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Ch. 5: Structural Equation Models</span></a>
   </div>
 </li>
@@ -425,19 +425,19 @@ if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./optimizing-code.html" class="sidebar-item-text sidebar-link">
+  <a href="./bonuses/optimizing-code.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Bonus: Optimizing R code for speed</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./how-many-iterations.html" class="sidebar-item-text sidebar-link">
+  <a href="./bonuses/how-many-iterations.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Bonus: How many Monte Carlo iterations are necessary?</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./sem-fit-index.html" class="sidebar-item-text sidebar-link">
+  <a href="./bonuses/sem-fit-index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Bonus: Fit indices in SEM</span></a>
   </div>
 </li>
@@ -445,7 +445,7 @@ if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./resources.html" class="sidebar-item-text sidebar-link">
+  <a href="./resources/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Resources</span></a>
   </div>
 </li>
@@ -522,15 +522,15 @@ Note
 </section><section id="tutorial-structure" class="level3"><h3 class="anchored" data-anchor-id="tutorial-structure">Tutorial structure</h3>
 <p>With these prerequisites, you can start to learn power calculations for different complex models. Here are the type of models we will cover, you can pick and choose what is relevant to you:</p>
 <ul>
-<li>Ch. 1: <a href="./lm1.html">Linear Model 1: A single dichotomous predictor</a><br>
+<li>Ch. 1: <a href="./models/linear-models-single.html">Linear Model 1: A single dichotomous predictor</a><br>
 </li>
-<li>Ch. 2: <a href="./lm2.html">Linear Model 2: Multiple predictors</a><br>
+<li>Ch. 2: <a href="./models/linear-models-multiple.html">Linear Model 2: Multiple predictors</a><br>
 </li>
-<li>Ch. 3: <a href="./glm.html">Generalized Linear Models</a><br>
+<li>Ch. 3: <a href="./models/generalized-linear-models.html">Generalized Linear Models</a><br>
 </li>
-<li>Ch. 4: <a href="./lmm.html">Linear Mixed Models</a><br>
+<li>Ch. 4: <a href="./models/multilevel-models.html">Linear Mixed Models</a><br>
 </li>
-<li>Ch. 5: <a href="./sem.html">Structural Equation Modelling (SEM)</a>
+<li>Ch. 5: <a href="./models/structural-equation-models.html">Structural Equation Modelling (SEM)</a>
 </li>
 </ul>
 <p><strong>We recommend that everybody works through chapters 1 and 2, and then dive into the other chapters that are relevant.</strong></p>
@@ -545,23 +545,23 @@ Note
 <p>The following packages are necessary to reproduce the output of this tutorial. We recommend installing all of them before you dive into the individual chapters.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"ggplot2"</span>,</span>
-<span>    <span class="st">"ggdist"</span>,</span>
-<span>    <span class="st">"pwr"</span>,</span>
-<span>    <span class="st">"MBESS"</span>,</span>
-<span>    <span class="st">"Rfast"</span>,</span>
-<span>    <span class="st">"DescTools"</span>,</span>
-<span>    <span class="st">"lme4"</span>,</span>
-<span>    <span class="st">"lmerTest"</span>,</span>
-<span>    <span class="st">"tidyr"</span>,</span>
-<span>    <span class="st">"Rfast"</span>,</span>
-<span>    <span class="st">"future.apply"</span>,</span>
-<span>    <span class="st">"lavaan"</span>,</span>
-<span>    <span class="st">"MASS"</span></span>
-<span>  <span class="op">)</span>,</span>
-<span>  dependencies <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  repos <span class="op">=</span> <span class="st">"https://cran.rstudio.com/"</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
+<span>        <span class="st">"ggplot2"</span>,</span>
+<span>        <span class="st">"ggdist"</span>,</span>
+<span>        <span class="st">"pwr"</span>,</span>
+<span>        <span class="st">"MBESS"</span>,</span>
+<span>        <span class="st">"Rfast"</span>,</span>
+<span>        <span class="st">"DescTools"</span>,</span>
+<span>        <span class="st">"lme4"</span>,</span>
+<span>        <span class="st">"lmerTest"</span>,</span>
+<span>        <span class="st">"tidyr"</span>,</span>
+<span>        <span class="st">"Rfast"</span>,</span>
+<span>        <span class="st">"future.apply"</span>,</span>
+<span>        <span class="st">"lavaan"</span>,</span>
+<span>        <span class="st">"MASS"</span></span>
+<span>    <span class="op">)</span>,</span>
+<span>    dependencies <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>    repos <span class="op">=</span> <span class="st">"https://cran.rstudio.com/"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="st">"devtools"</span><span class="op">)</span></span>
@@ -1209,7 +1209,7 @@ Note
   </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./lm1.html" class="pagination-link" aria-label="Ch. 1: Linear Model 1: A single dichotomous predictor">
+      <a href="./models/linear-models-single.html" class="pagination-link" aria-label="Ch. 1: Linear Model 1: A single dichotomous predictor">
         <span class="nav-page-text">Ch. 1: Linear Model 1: A single dichotomous predictor</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
@@ -1266,11 +1266,11 @@ Note
 <span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>With these prerequisites, you can start to learn power calculations for different complex models. Here are the type of models we will cover, you can pick and choose what is relevant to you:</span>
 <span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Ch. 1: <span class="co">[</span><span class="ot">Linear Model 1: A single dichotomous predictor</span><span class="co">](lm1.qmd)</span>\</span>
-<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Ch. 2: <span class="co">[</span><span class="ot">Linear Model 2: Multiple predictors</span><span class="co">](lm2.qmd)</span>\</span>
-<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Ch. 3: <span class="co">[</span><span class="ot">Generalized Linear Models</span><span class="co">](glm.qmd)</span>\</span>
-<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Ch. 4: <span class="co">[</span><span class="ot">Linear Mixed Models</span><span class="co">](lmm.qmd)</span>\</span>
-<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Ch. 5: <span class="co">[</span><span class="ot">Structural Equation Modelling (SEM)</span><span class="co">](sem.qmd)</span></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Ch. 1: <span class="co">[</span><span class="ot">Linear Model 1: A single dichotomous predictor</span><span class="co">](/models/linear-models-single.qmd)</span>\</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Ch. 2: <span class="co">[</span><span class="ot">Linear Model 2: Multiple predictors</span><span class="co">](/models/linear-models-multiple.qmd)</span>\</span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Ch. 3: <span class="co">[</span><span class="ot">Generalized Linear Models</span><span class="co">](/models/generalized-linear-models.qmd)</span>\</span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Ch. 4: <span class="co">[</span><span class="ot">Linear Mixed Models</span><span class="co">](/models/multilevel-models.qmd)</span>\</span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Ch. 5: <span class="co">[</span><span class="ot">Structural Equation Modelling (SEM)</span><span class="co">](/models/structural-equation-models.qmd)</span></span>
 <span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>**We recommend that everybody works through chapters 1 and 2, and then dive into the other chapters that are relevant.**</span>
 <span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a></span>
@@ -1288,23 +1288,23 @@ Note
 <span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a><span class="in">```{r install all packages, message=FALSE, error=FALSE, warning=FALSE, echo=TRUE, results='hide', eval=FALSE}</span></span>
 <span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(</span>
-<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(</span>
-<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ggplot2"</span>,</span>
-<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ggdist"</span>,</span>
-<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a>    <span class="st">"pwr"</span>,</span>
-<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MBESS"</span>,</span>
-<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Rfast"</span>,</span>
-<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a>    <span class="st">"DescTools"</span>,</span>
-<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a>    <span class="st">"lme4"</span>,</span>
-<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a>    <span class="st">"lmerTest"</span>,</span>
-<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a>    <span class="st">"tidyr"</span>,</span>
-<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Rfast"</span>,</span>
-<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a>    <span class="st">"future.apply"</span>,</span>
-<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a>    <span class="st">"lavaan"</span>,</span>
-<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MASS"</span></span>
-<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a>  <span class="at">dependencies =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a>  <span class="at">repos =</span> <span class="st">"https://cran.rstudio.com/"</span></span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>    <span class="fu">c</span>(</span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>        <span class="st">"ggplot2"</span>,</span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a>        <span class="st">"ggdist"</span>,</span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a>        <span class="st">"pwr"</span>,</span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a>        <span class="st">"MBESS"</span>,</span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Rfast"</span>,</span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a>        <span class="st">"DescTools"</span>,</span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a>        <span class="st">"lme4"</span>,</span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a>        <span class="st">"lmerTest"</span>,</span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a>        <span class="st">"tidyr"</span>,</span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Rfast"</span>,</span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a>        <span class="st">"future.apply"</span>,</span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a>        <span class="st">"lavaan"</span>,</span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a>        <span class="st">"MASS"</span></span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a>    <span class="at">dependencies =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a>    <span class="at">repos =</span> <span class="st">"https://cran.rstudio.com/"</span></span>
 <span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"devtools"</span>)</span>
@@ -1337,7 +1337,7 @@ Note
 <span id="cb2-123"><a href="#cb2-123" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-124"><a href="#cb2-124" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Questions about this tutorial?"}</span>
-<span id="cb2-126"><a href="#cb2-126" aria-hidden="true" tabindex="-1"></a>**If you have questions for the author of this tutorial, please take a look at the [About](about.qmd) page.**</span>
+<span id="cb2-126"><a href="#cb2-126" aria-hidden="true" tabindex="-1"></a>**If you have questions for the author of this tutorial, please take a look at the [About](/about.qmd) page.**</span>
 <span id="cb2-127"><a href="#cb2-127" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb2-128"><a href="#cb2-128" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-129"><a href="#cb2-129" aria-hidden="true" tabindex="-1"></a>:::</span>

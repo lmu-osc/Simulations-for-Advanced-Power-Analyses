@@ -2,70 +2,70 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://lmu-osc.github.io/Simulations-for-Advanced-Power-Analyses/footer/accessibilty.html</loc>
-    <lastmod>2026-12-07T03:52:03.558Z</lastmod>
+    <lastmod>2026-12-08T17:01:34.184Z</lastmod>
   </url>
   <url>
     <loc>https://lmu-osc.github.io/Simulations-for-Advanced-Power-Analyses/footer/imprint.html</loc>
-    <lastmod>2026-12-07T03:52:03.558Z</lastmod>
-  </url>
-  <url>
-    <loc>https://lmu-osc.github.io/Simulations-for-Advanced-Power-Analyses/sem-fit-index.html</loc>
-    <lastmod>2026-12-07T03:52:03.567Z</lastmod>
-  </url>
-  <url>
-    <loc>https://lmu-osc.github.io/Simulations-for-Advanced-Power-Analyses/regression-to-mean.html</loc>
-    <lastmod>2026-12-07T03:52:03.565Z</lastmod>
-  </url>
-  <url>
-    <loc>https://lmu-osc.github.io/Simulations-for-Advanced-Power-Analyses/index.html</loc>
-    <lastmod>2026-12-07T03:52:03.564Z</lastmod>
-  </url>
-  <url>
-    <loc>https://lmu-osc.github.io/Simulations-for-Advanced-Power-Analyses/glm.html</loc>
-    <lastmod>2026-12-07T03:52:03.558Z</lastmod>
-  </url>
-  <url>
-    <loc>https://lmu-osc.github.io/Simulations-for-Advanced-Power-Analyses/optimizing-code.html</loc>
-    <lastmod>2026-12-07T03:52:03.565Z</lastmod>
-  </url>
-  <url>
-    <loc>https://lmu-osc.github.io/Simulations-for-Advanced-Power-Analyses/lm2.html</loc>
-    <lastmod>2026-12-07T03:52:03.564Z</lastmod>
-  </url>
-  <url>
-    <loc>https://lmu-osc.github.io/Simulations-for-Advanced-Power-Analyses/lm1.html</loc>
-    <lastmod>2026-12-07T03:52:03.564Z</lastmod>
-  </url>
-  <url>
-    <loc>https://lmu-osc.github.io/Simulations-for-Advanced-Power-Analyses/LICENSE-CODE.html</loc>
-    <lastmod>2026-12-07T03:52:03.543Z</lastmod>
-  </url>
-  <url>
-    <loc>https://lmu-osc.github.io/Simulations-for-Advanced-Power-Analyses/resources.html</loc>
-    <lastmod>2026-12-07T03:52:03.567Z</lastmod>
-  </url>
-  <url>
-    <loc>https://lmu-osc.github.io/Simulations-for-Advanced-Power-Analyses/about.html</loc>
-    <lastmod>2026-12-07T03:52:03.558Z</lastmod>
-  </url>
-  <url>
-    <loc>https://lmu-osc.github.io/Simulations-for-Advanced-Power-Analyses/sem.html</loc>
-    <lastmod>2026-12-07T03:52:03.567Z</lastmod>
+    <lastmod>2026-12-08T17:01:34.184Z</lastmod>
   </url>
   <url>
     <loc>https://lmu-osc.github.io/Simulations-for-Advanced-Power-Analyses/LICENSE.html</loc>
-    <lastmod>2026-12-07T03:52:03.543Z</lastmod>
+    <lastmod>2026-12-08T17:01:34.163Z</lastmod>
   </url>
   <url>
-    <loc>https://lmu-osc.github.io/Simulations-for-Advanced-Power-Analyses/how-many-iterations.html</loc>
-    <lastmod>2026-12-07T03:52:03.558Z</lastmod>
+    <loc>https://lmu-osc.github.io/Simulations-for-Advanced-Power-Analyses/bonuses/sem-fit-index.html</loc>
+    <lastmod>2026-12-08T17:01:34.184Z</lastmod>
   </url>
   <url>
-    <loc>https://lmu-osc.github.io/Simulations-for-Advanced-Power-Analyses/lmm.html</loc>
-    <lastmod>2026-12-07T03:52:03.564Z</lastmod>
+    <loc>https://lmu-osc.github.io/Simulations-for-Advanced-Power-Analyses/bonuses/optimizing-code.html</loc>
+    <lastmod>2026-12-08T17:01:34.184Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lmu-osc.github.io/Simulations-for-Advanced-Power-Analyses/models/generalized-linear-models.html</loc>
+    <lastmod>2026-12-08T17:01:34.187Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lmu-osc.github.io/Simulations-for-Advanced-Power-Analyses/models/linear-models-single.html</loc>
+    <lastmod>2026-12-08T17:01:34.189Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lmu-osc.github.io/Simulations-for-Advanced-Power-Analyses/models/multilevel-models.html</loc>
+    <lastmod>2026-12-08T17:01:34.189Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lmu-osc.github.io/Simulations-for-Advanced-Power-Analyses/resources/index.html</loc>
+    <lastmod>2026-12-08T17:01:34.191Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lmu-osc.github.io/Simulations-for-Advanced-Power-Analyses/LICENSE-CODE.html</loc>
+    <lastmod>2026-12-08T17:01:34.163Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lmu-osc.github.io/Simulations-for-Advanced-Power-Analyses/about.html</loc>
+    <lastmod>2026-12-08T17:01:34.182Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lmu-osc.github.io/Simulations-for-Advanced-Power-Analyses/models/structural-equation-models.html</loc>
+    <lastmod>2026-12-08T17:01:34.189Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lmu-osc.github.io/Simulations-for-Advanced-Power-Analyses/models/linear-models-multiple.html</loc>
+    <lastmod>2026-12-08T17:01:34.189Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lmu-osc.github.io/Simulations-for-Advanced-Power-Analyses/bonuses/how-many-iterations.html</loc>
+    <lastmod>2026-12-08T17:01:34.183Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lmu-osc.github.io/Simulations-for-Advanced-Power-Analyses/index.html</loc>
+    <lastmod>2026-12-08T17:01:34.187Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lmu-osc.github.io/Simulations-for-Advanced-Power-Analyses/regression-to-mean.html</loc>
+    <lastmod>2026-12-08T17:01:34.189Z</lastmod>
   </url>
   <url>
     <loc>https://lmu-osc.github.io/Simulations-for-Advanced-Power-Analyses/footer/privacy.html</loc>
-    <lastmod>2026-12-07T03:52:03.558Z</lastmod>
+    <lastmod>2026-12-08T17:01:34.184Z</lastmod>
   </url>
 </urlset>
