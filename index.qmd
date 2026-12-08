@@ -50,11 +50,11 @@ The rest of the Superpower book teaches how to use the `superpower` R package to
 
 With these prerequisites, you can start to learn power calculations for different complex models. Here are the type of models we will cover, you can pick and choose what is relevant to you:
 
--   Ch. 1: [Linear Model 1: A single dichotomous predictor](models/lm1.qmd)\
--   Ch. 2: [Linear Model 2: Multiple predictors](models/lm2.qmd)\
--   Ch. 3: [Generalized Linear Models](models/glm.qmd)\
--   Ch. 4: [Linear Mixed Models](models/lmm.qmd)\
--   Ch. 5: [Structural Equation Modelling (SEM)](models/sem.qmd)
+-   Ch. 1: [Linear Model 1: A single dichotomous predictor](/models/linear-models-single.qmd)\
+-   Ch. 2: [Linear Model 2: Multiple predictors](/models/linear-models-multiple.qmd)\
+-   Ch. 3: [Generalized Linear Models](/models/generalized-linear-models.qmd)\
+-   Ch. 4: [Linear Mixed Models](/models/multilevel-models.qmd)\
+-   Ch. 5: [Structural Equation Modelling (SEM)](/models/structural-equation-models.qmd)
 
 **We recommend that everybody works through chapters 1 and 2, and then dive into the other chapters that are relevant.**
 
@@ -121,7 +121,7 @@ It is licensed under a [Creative Commons Attribution-ShareAlike 4.0 Internationa
 
 
 ::: {.callout-tip title="Questions about this tutorial?"}
-**If you have questions for the author of this tutorial, please take a look at the [About](about.qmd) page.**
+**If you have questions for the author of this tutorial, please take a look at the [About](/about.qmd) page.**
 :::
 
 :::

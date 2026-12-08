@@ -36,11 +36,11 @@ website:
         href: index.qmd
       - section: "Models"
         contents:
-          - models/lm1.qmd
-          - models/lm2.qmd
-          - models/glm.qmd
-          - models/lmm.qmd
-          - models/sem.qmd
+          - models/linear-models-single.qmd
+          - models/linear-models-multiple.qmd
+          - models/generalized-linear-models.qmd
+          - models/multilevel-models.qmd
+          - models/structural-equation-models.qmd
       - section: "Bonuses"
         contents:
           - bonuses/optimizing-code.qmd
